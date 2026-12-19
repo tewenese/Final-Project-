@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTK Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>WELCOME TO MTK PRO EKSTEN SMP EDITION LITE</h1>
+<p>PROGRAM LATIHAN MATEMATIKA TKA SMP</p>
+<hr>
+
+<div id="menu">
+  <p>Pilih menu:</p>
+  <button onclick="mulaiTes()">Mulai tes</button>
+  <button onclick="belajar()">Belajar materi</button>
+</div>
+
+<div id="tes" class="hidden">
+  <h2>Tes dimulai</h2>
+  <p id="nomor"></p>
+  <p id="soal"></p>
+  <input id="jawaban" type="text" placeholder="Jawaban">
+  <button onclick="periksa()">Kirim</button>
+  <p id="pesan"></p>
+  <button onclick="kembali()">Keluar</button>
+</div>
+
+<div id="hasil" class="hidden">
+  <h2>HASIL TES</h2>
+  <p id="nilai"></p>
+  <p id="rank"></p>
+  <button onclick="mulaiTes()">Tes lagi</button>
+  <button onclick="kembali()">Menu utama</button>
+</div>
+
+<div id="materi" class="hidden">
+  <h2>RINGKASAN MATEMATIKA TKA SMP</h2>
+  <div id="isiMateri"></div>
+  <button onclick="kembali()">Kembali</button>
+</div>
+
+<hr>
+<p>SEMANGAT BELAJAR!</p>
+
+<script>
+const daftarSoal = [
+  ["15 + 5 * 4", "35"],
+  ["100 / 5", "20"],
+  ["√169", "13"],
+  ["2x + 6 = 16, x =", "5"],
+  ["Luas persegi sisi 8", "64"],
+  ["1/2 + 1/4", "3/4"],
+  ["25% dari 400", "100"],
+  ["Keliling persegi sisi 12", "48"],
+  ["Volume kubus sisi 3", "27"],
+  ["7 pangkat 2", "49"],
+  ["Rata-rata 4, 6, 8, 10", "7"],
+  ["Median 2, 4, 6, 8, 10", "6"],
+  ["Peluang angka genap pada dadu", "1/2"],
+  ["Pola 3, 6, 9, 12, ...", "15"],
+  ["Sisi miring segitiga 3 dan 4", "5"],
+  ["2 pangkat 3 + 4", "12"],
+  ["Perbandingan 2:3, jumlah 50, bagian terbesar", "30"],
+  ["Luas segitiga alas 12 tinggi 6", "36"],
+  ["0.5 * 80", "40"],
+  ["5x = 45, x =", "9"]
+];
+
+const daftarMateri = [
+  ["1. BILANGAN", [
+    "Operasi hitung: tambah, kurang, kali, bagi.",
+    "Urutan operasi: kurung, pangkat, kali/bagi, tambah/kurang.",
+    "Pecahan: samakan penyebut untuk tambah dan kurang.",
+    "Perkalian pecahan: pembilang x pembilang.",
+    "Pembagian pecahan: kalikan dengan kebalikan.",
+    "Pangkat: 2^3 = 8. Akar 144 = 12."
+  ]],
+  ["2. ALJABAR", [
+    "Aljabar menggunakan huruf sebagai variabel.",
+    "2x + 3x = 5x.",
+    "4a - 2a = 2a.",
+    "Contoh: 3x + 5 = 20. Jadi x = 5."
+  ]],
+  ["3. PERBANDINGAN DAN ARITMETIKA SOSIAL", [
+    "Perbandingan: A : B = a : b.",
+    "Persentase = bagian / total x 100%.",
+    "Untung = harga jual - harga beli.",
+    "Rugi = harga beli - harga jual.",
+    "Diskon = persentase diskon x harga awal.",
+    "Harga akhir = harga awal - diskon."
+  ]],
+  ["4. BANGUN DATAR", [
+    "Persegi: L = s x s, K = 4 x s.",
+    "Persegi panjang: L = p x l.",
+    "Keliling persegi panjang = 2(p + l).",
+    "Segitiga: L = 1/2 x alas x tinggi.",
+    "Lingkaran: L = pi x r x r.",
+    "Keliling lingkaran = 2 x pi x r.",
+    "Jajar genjang: L = alas x tinggi.",
+    "Trapesium: L = 1/2 x (a + b) x tinggi."
+  ]],
+  ["5. BANGUN RUANG", [
+    "Kubus: V = s x s x s.",
+    "Balok: V = p x l x t.",
+    "Tabung: V = pi x r x r x t.",
+    "Kerucut: V = 1/3 x pi x r x r x t.",
+    "Bola: V = 4/3 x pi x r x r x r.",
+    "Prisma: V = luas alas x tinggi.",
+    "Luas permukaan kubus = 6 x s x s."
+  ]],
+  ["6. TEOREMA PYTHAGORAS", [
+    "Rumus: c^2 = a^2 + b^2.",
+    "Digunakan untuk mencari sisi segitiga siku-siku.",
+    "Contoh: sisi 3 dan 4, sisi miring = 5.",
+    "Tripel: 3,4,5 / 5,12,13 / 8,15,17."
+  ]],
+  ["7. STATISTIKA", [
+    "Mean = jumlah seluruh data / banyak data.",
+    "Median = nilai tengah setelah diurutkan.",
+    "Modus = nilai yang paling sering muncul.",
+    "Contoh data: 2, 3, 3, 4, 8.",
+    "Mean = 4, Median = 3, Modus = 3."
+  ]],
+  ["8. PELUANG", [
+    "Rumus: P(A) = n(A) / n(S).",
+    "n(A) = banyak kejadian yang diinginkan.",
+    "n(S) = seluruh kemungkinan.",
+    "Peluang angka genap pada dadu = 3/6 = 1/2."
+  ]],
+  ["9. POLA BILANGAN", [
+    "2, 4, 6, 8, 10 = bertambah 2.",
+    "3, 6, 12, 24 = dikali 2.",
+    "1, 4, 9, 16, 25 = bilangan kuadrat.",
+    "Bilangan genap ke-n = 2n.",
+    "Bilangan ganjil ke-n = 2n - 1."
+  ]],
+  ["10. PERSAMAAN GARIS LURUS", [
+    "Rumus: y = mx + c.",
+    "m = gradien.",
+    "c = titik potong sumbu Y.",
+    "Gradien = (y2 - y1) / (x2 - x1)."
+  ]]
+];
+
+let soalTes = [];
+let urutan = 0;
+let skor = 0;
+let sudahJawab = false;
+
+function tampilkan(id) {
+  ["menu", "tes", "hasil", "materi"].forEach(x => {
+    document.getElementById(x).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function kembali() {
+  tampilkan("menu");
+}
+
+function belajar() {
+  let html = "";
+  daftarMateri.forEach(m => {
+    html += "<div class='topik'><h3>" + m[0] + "</h3><ul>";
+    m[1].forEach(baris => html += "<li>" + baris + "</li>");
+    html += "</ul></div>";
+  });
+  document.getElementById("isiMateri").innerHTML = html;
+  tampilkan("materi");
+}
+
+function mulaiTes() {
+  soalTes = [...daftarSoal].sort(() => Math.random() - 0.5).slice(0, 10);
+  urutan = 0;
+  skor = 0;
+  sudahJawab = false;
+  tampilkan("tes");
+  tampilkanSoal();
+}
+
+function tampilkanSoal() {
+  sudahJawab = false;
+  document.getElementById("nomor").textContent = "Soal " + (urutan + 1) + " dari 10";
+  document.getElementById("soal").textContent = soalTes[urutan][0] + " = ?";
+  document.getElementById("jawaban").value = "";
+  document.getElementById("jawaban").disabled = false;
+  document.getElementById("pesan").textContent = "";
+  document.querySelector("#tes button").textContent = "Kirim";
+}
+
+function periksa() {
+  if (sudahJawab) {
+    urutan++;
+    if (urutan >= 10) {
+      selesai();
+    } else {
+      tampilkanSoal();
+    }
+    return;
+  }
+
+  const jawaban = document.getElementById("jawaban").value.trim().toLowerCase().replace(",", ".");
+  if (jawaban === "") {
+    document.getElementById("pesan").textContent = "Isi jawaban dulu.";
+    return;
+  }
+
+  sudahJawab = true;
+  const benar = jawaban.replace(/\s/g, "") === soalTes[urutan][1].toLowerCase().replace(/\s/g, "");
+  if (benar) {
+    skor += 10;
+    document.getElementById("pesan").textContent = "Benar! +10 poin.";
+  } else {
+    document.getElementById("pesan").textContent = "Salah. Jawaban: " + soalTes[urutan][1];
+  }
+  document.getElementById("jawaban").disabled = true;
+  document.querySelector("#tes button").textContent = urutan === 9 ? "Lihat hasil" : "Soal berikutnya";
+}
+
+function selesai() {
+  let rank = "Belum mendapat rank";
+  if (skor > 98) rank = "IMO";
+  else if (skor >= 90) rank = "GLORY";
+  else if (skor >= 80) rank = "HONOR";
+  else if (skor >= 70) rank = "MYTHIC";
+  else if (skor >= 60) rank = "LEGEND";
+  else if (skor >= 50) rank = "EPIC";
+  else if (skor >= 40) rank = "GM";
+  else if (skor >= 30) rank = "Master";
+  else if (skor >= 20) rank = "Elite";
+  else if (skor >= 10) rank = "Warrior";
+
+  document.getElementById("nilai").textContent = "AKURASI = " + skor + "%";
+  document.getElementById("rank").textContent = "Rank kamu adalah " + rank;
+  tampilkan("hasil");
+}
+</script>
+</body>
+</html>
