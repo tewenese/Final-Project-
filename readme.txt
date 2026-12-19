@@ -8,7 +8,7 @@ Aplikasi web (*webapp*) interaktif yang dirancang untuk membantu siswa Sekolah M
 * **Nama:** M. Fatih Ali Benzema
 * **Kelas:** IT Hero
 * **Jenis Project:** Web Application (*Webapp*)
-* **Topik Proyek:** Latihan Matematika untuk SMP
+* **Topik Proyek:** Latihan TKA Matematika untuk SMP
 
 ---
 
