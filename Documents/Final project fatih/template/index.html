@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTK Pro</title>
+<style>
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>WELCOME TO MTK PRO EKSTEN SMP EDITION LITE</h1>
+<p>PROGRAM LATIHAN MATEMATIKA TKA SMP</p>
+<hr>
+
+<div id="menu">
+  <p>Pilih menu:</p>
+  <button onclick="mulaiTes()">Mulai tes</button>
+  <button onclick="location.href='/materi'">Belajar materi</button>
+</div>
+
+<div id="tes" class="hidden">
+  <h2>Tes dimulai</h2>
+  <p id="nomor"></p>
+  <p id="soal"></p>
+  <input id="jawaban" type="text" placeholder="Jawaban">
+  <button id="tombolKirim" onclick="periksa()">Kirim</button>
+  <p id="pesan"></p>
+  <button onclick="kembali()">Keluar</button>
+</div>
+
+<div id="hasil" class="hidden">
+  <h2>HASIL TES</h2>
+  <p id="nilai"></p>
+  <p id="rank"></p>
+  <button onclick="mulaiTes()">Tes lagi</button>
+  <button onclick="kembali()">Menu utama</button>
+</div>
+
+<hr>
+<p>SEMANGAT BELAJAR!</p>
+
+<script>
+const daftarSoal = [
+  ["15 + 5 * 4", "35"],
+  ["100 / 5", "20"],
+  ["√169", "13"],
+  ["2x + 6 = 16, x =", "5"],
+  ["Luas persegi sisi 8", "64"],
+  ["1/2 + 1/4", "3/4"],
+  ["25% dari 400", "100"],
+  ["Keliling persegi sisi 12", "48"],
+  ["Volume kubus sisi 3", "27"],
+  ["7 pangkat 2", "49"],
+  ["Rata-rata 4, 6, 8, 10", "7"],
+  ["Median 2, 4, 6, 8, 10", "6"],
+  ["Peluang angka genap pada dadu", "1/2"],
+  ["Pola 3, 6, 9, 12, ...", "15"],
+  ["Sisi miring segitiga 3 dan 4", "5"],
+  ["2 pangkat 3 + 4", "12"],
+  ["Perbandingan 2:3, jumlah 50, bagian terbesar", "30"],
+  ["Luas segitiga alas 12 tinggi 6", "36"],
+  ["0.5 * 80", "40"],
+  ["5x = 45, x =", "9"]
+];
+
+let soalTes = [];
+let urutan = 0;
+let skor = 0;
+let sudahJawab = false;
+
+function tampilkan(id) {
+  ["menu", "tes", "hasil"].forEach(x => {
+    document.getElementById(x).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function kembali() {
+  tampilkan("menu");
+}
+
+function mulaiTes() {
+  soalTes = [...daftarSoal].sort(() => Math.random() - 0.5).slice(0, 10);
+  urutan = 0;
+  skor = 0;
+  sudahJawab = false;
+  tampilkan("tes");
+  tampilkanSoal();
+}
+
+function tampilkanSoal() {
+  sudahJawab = false;
+  document.getElementById("nomor").textContent = "Soal " + (urutan + 1) + " dari 10";
+  document.getElementById("soal").textContent = soalTes[urutan][0] + " = ?";
+  document.getElementById("jawaban").value = "";
+  document.getElementById("jawaban").disabled = false;
+  document.getElementById("pesan").textContent = "";
+  document.getElementById("tombolKirim").textContent = "Kirim";
+}
+
+function periksa() {
+  if (sudahJawab) {
+    urutan++;
+    if (urutan >= 10) {
+      selesai();
+    } else {
+      tampilkanSoal();
+    }
+    return;
+  }
+
+  const jawaban = document.getElementById("jawaban").value.trim().toLowerCase().replace(",", ".");
+  if (jawaban === "") {
+    document.getElementById("pesan").textContent = "Isi jawaban dulu.";
+    return;
+  }
+
+  sudahJawab = true;
+  const benar = jawaban.replace(/\s/g, "") === soalTes[urutan][1].toLowerCase().replace(/\s/g, "");
+  if (benar) {
+    skor += 10;
+    document.getElementById("pesan").textContent = "Benar! +10 poin.";
+  } else {
+    document.getElementById("pesan").textContent = "Salah. Jawaban: " + soalTes[urutan][1];
+  }
+  document.getElementById("jawaban").disabled = true;
+  document.getElementById("tombolKirim").textContent = urutan === 9 ? "Lihat hasil" : "Soal berikutnya";
+}
+
+function selesai() {
+  let rank = "Belum mendapat rank";
+  if (skor > 98) rank = "IMO";
+  else if (skor >= 90) rank = "GLORY";
+  else if (skor >= 80) rank = "HONOR";
+  else if (skor >= 70) rank = "MYTHIC";
+  else if (skor >= 60) rank = "LEGEND";
+  else if (skor >= 50) rank = "EPIC";
+  else if (skor >= 40) rank = "GM";
+  else if (skor >= 30) rank = "Master";
+  else if (skor >= 20) rank = "Elite";
+  else if (skor >= 10) rank = "Warrior";
+
+  document.getElementById("nilai").textContent = "AKURASI = " + skor + "%";
+  document.getElementById("rank").textContent = "Rank kamu adalah " + rank;
+  tampilkan("hasil");
+}
+</script>
+</body>
+</html>
